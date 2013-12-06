@@ -29,3 +29,7 @@ First, it cleans up any id references and renames id reference attributes to alw
 Second, the "reference" list is built up.  Every item in the source xml that had an id attribute, will result in an entry in the reference list.  The content of that entry will be all the xml for that item down to any child id references or id content.  Id content will be changed to idrefs and the child content will be removed (since it will now be expandable).
 
 Third, the main xml for the root document will be normalized.  Similar to above, the main xml content will be adjusted to only contain the xml down to any id or idef content.  Any content with idrefs is already ok.  Content with ids will again be changed to idref and its children dropped (again, it is now expandable).
+
+### HTML Output
+
+The second phase of the transformation (post normalization) is to actually convert the XML into the desired HTML output.
