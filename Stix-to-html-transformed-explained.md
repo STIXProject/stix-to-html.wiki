@@ -1,4 +1,4 @@
-== What is the Purpose of STIX-to-HTML?
+## What is the Purpose of STIX-to-HTML?
 
 STIX-to-HTML is designed to provide a more human readable view of STIX XML data that can more easily be read in a document-like fashion while still portraying the hierarchies and relationships in the source document.
 
@@ -6,7 +6,7 @@ Generally references to other parts of the document are expandable inline to be 
 
 The transform is accomplished by using some complex XSLT manipulations to convert the source STIX XML document into the resulting HTML document.
 
-== How Does STIX-to-HTML Work?
+## How Does STIX-to-HTML Work?
 
 The transformation runs on any XSLT 2.0 transformation engine.
 
@@ -20,7 +20,7 @@ Think of this as a tree.  The html only for the root document only contains the 
 
 Then when a user clicks to expand an item (say an observable), the html for that observable is looked up in the "reference" list and copied and inserted into the HTML DOM inside the expandable link.
 
-=== Normalization
+### Normalization
 
 Normalization is responsible for cleaning up source xml document to make it a bit easier for the XSLT transformation to easily perform its work.  These changes are for XSLT processing and are not compliant with the stix schema.  This entails three things.
 
