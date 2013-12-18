@@ -43,3 +43,9 @@ such information what type of matching is performed (equals or string match).
 
 
 ## Customizing a Basic Object Template
+
+There are two main types of objects, those that fall directly inside of a Observable, and those that are nested somewhere inside of the main observable object.  The templates that you need to create are a little bit different in each case.
+
+
+
+## Customizing Major Item Tables (Observables, TTPs, etc)
