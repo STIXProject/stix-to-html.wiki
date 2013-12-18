@@ -126,4 +126,16 @@ Here's an example of how to accomplish that (the first part of the match matches
 </xsl:template>
 ```
 
+Another node about cyboxProperties tree based view...if you want to customize content whether or not it shows up inside of an cyboxProperties display, you can have one template that matches the pattern with the mode="cyboxProperties" and then applies the template on the context node without the mode like this...
+
+```xml
+  <xsl:template match="http:HTTP_Request_Response|cybox:Properties[fn:resolve-QName(fn:data(@xsi:type), .)=fn:QName('http://cybox.mitre.org/objects#HTTPSessionObject-2', 'HTTP_Request_Response')]" mode="cyboxProperties">
+    <xsl:apply-templates select="." />
+  </xsl:template>
+  
+  <xsl:template match="http:HTTP_Request_Response|cybox:Properties[fn:resolve-QName(fn:data(@xsi:type), .)=fn:QName('http://cybox.mitre.org/objects#HTTPSessionObject-2', 'HTTP_Request_Response')]">
+  <!-- details here -->
+  ...
+  </xsl:template>
+```
 ## Customizing Major Item Tables (Observables, TTPs, etc)
