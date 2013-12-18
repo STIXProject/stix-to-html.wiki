@@ -76,7 +76,10 @@ Because we're using xslt without schema validation (and not using psvi -- post s
 That means that our template will look like this:
 
 ```xml
-<xsl:template match="cybox:Properties[fn:resolve-QName(fn:data(@xsi:type), .)=fn:QName('http://cybox.mitre.org/objects#EmailMessageObject-2', 'EmailMessageObjectType')]">
+<xsl:template match="cybox:Properties[fn:resolve-QName(fn:data(@xsi:type), .)=fn:QName('http://cybox.mitre.org/objects#EmailMessageObject-2', 'EmailMessageObjectType')]" priority="20000">
+  <div>#####</div>
+  <div>CUSTOM EMAIL TEMPLATE</div>
+  <div>#####</div>
 </xsl:template>
 ```
 
