@@ -48,7 +48,7 @@ There are two main types of objects, those that fall directly inside of a Observ
 
 First, for the case of an object nested directly inside of an Observable...
 
-Here's an abridged version of an indicator having an observable that contains a email object:
+Here's an abridged version of an indicator having an observable that contains a email object [the full file is located in the stix-to-html repo at stix-to-html/blob/beta3/examples/STIX_Phishing_Indicator.xml]:
 
 ```xml
 <stix:Indicator xsi:type="indicator:IndicatorType"
@@ -60,8 +60,7 @@ Here's an abridged version of an indicator having an observable that contains a 
       <cybox:Properties xsi:type="EmailMessageObj:EmailMessageObjectType">
         <EmailMessageObj:Header>
           <EmailMessageObj:From category="e-mail">
-            <AddressObj:Address_Value condition="Contains"
-              >@state.gov</AddressObj:Address_Value>
+            <AddressObj:Address_Value condition="Contains">@state.gov</AddressObj:Address_Value>
           </EmailMessageObj:From>
         </EmailMessageObj:Header>
       </cybox:Properties>
@@ -72,10 +71,12 @@ Here's an abridged version of an indicator having an observable that contains a 
 
 The important thing to note here is that ou have a cybox:Object with an immediate child cybox:Properties that has @xsi:type="EmailMessageObj:EmailMessageObjectType".
 
+Because we're using xslt without schema validation (and not using psvi -- post schema validation infoset), the xsi:type attribute is just treated as a string like any other attribute.  So we'll have to do a little fancy leg work to get the "EmailMessageObj:" prefix parsed properly.
+
 That means that our template will look like this:
 
 ```xml
-<xsl:template match="">
+<xsl:template match="cybox:Properties[fn:resolve-QName(fn:data(@xsi:type), .)=fn:QName('http://cybox.mitre.org/objects#EmailMessageObject-2', 'EmailMessageObjectType')]">
 </xsl:template>
 ```
 
