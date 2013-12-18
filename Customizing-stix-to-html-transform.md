@@ -46,6 +46,8 @@ such information what type of matching is performed (equals or string match).
 
 There are two main types of objects, those that fall directly inside of a Observable, and those that are nested somewhere inside of the main observable object.  The templates that you need to create are a little bit different in each case.
 
+### Objects directly inside Observable (the main object)
+
 First, for the case of an object nested directly inside of an Observable...
 
 Here's an abridged version of an indicator having an observable that contains a email object [the full file is located in the stix-to-html repo at stix-to-html/blob/beta3/examples/STIX_Phishing_Indicator.xml]:
@@ -96,6 +98,31 @@ And then you probably want to do something with the contents of that object.  He
     <div>From <xsl:value-of select="$fromCondition"/> "<xsl:value-of select="$fromText"/>"</div>
   </xsl:if>
   <div>#####</div>
+</xsl:template>
+```
+
+### Objects nested deeper inside observable objects
+
+Second, you might want to customize the appearance of some nested portion of an object.
+
+This is generally simpler because you're just matching directly on xml elements.  
+
+One caveat to be aware of is that if you're customizing content that shows up inside content that is shown using the default cybox:Properties styling, you may need to add mode="cyboxProperties" to your template.  That is the case if the content before  your customizations was showing up as a nested tree.
+
+For instance, this is how the:
+
+```xml
+```
+
+### And if you want to support both cases
+
+Sometimes you don't know how the object will appear.  You want to support it as the main object in an observable or nested inside some other object.
+
+Here's an example of how to accomplish that (the first part of the match matches http:HTTP_Request_Response elements directly in the text; the second part finds cybox:Properties elements that have an xsi:type with HTTP_Request_Response)...
+
+```xml
+<xsl:template match="http:HTTP_Request_Response|cybox:Properties[fn:resolve-QName(fn:data(@xsi:type), .)=fn:QName('http://cybox.mitre.org/objects#HTTPSessionObject-2', 'HTTP_Request_Response')]">
+...
 </xsl:template>
 ```
 
