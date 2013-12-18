@@ -109,9 +109,22 @@ This is generally simpler because you're just matching directly on xml elements.
 
 One caveat to be aware of is that if you're customizing content that shows up inside content that is shown using the default cybox:Properties styling, you may need to add mode="cyboxProperties" to your template.  That is the case if the content before  your customizations was showing up as a nested tree.
 
-For instance, this is how the:
+For instance, this is how the Hash element is formatted:
 
 ```xml
+<xsl:template match="Common:Hash" mode="cyboxProperties">
+...
+</xsl:template>
+```
+
+Note that this is not in the mode cyboxProperties (because this falls under the file template).
+
+Here's an example of where the Port elements are formatted.  In this case the element does show up under a cyboxProperties mode because the parent content uses the cyboxProperties tree view.
+
+```xml
+<xsl:template match="*:Port[contains(@xsi:type,'PortObjectType')]|*:Port[./*:Port_Value]" mode="cyboxProperties">
+...
+</xsl:template>
 ```
 
 ### And if you want to support both cases
