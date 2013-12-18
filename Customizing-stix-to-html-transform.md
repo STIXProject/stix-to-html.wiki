@@ -46,6 +46,37 @@ such information what type of matching is performed (equals or string match).
 
 There are two main types of objects, those that fall directly inside of a Observable, and those that are nested somewhere inside of the main observable object.  The templates that you need to create are a little bit different in each case.
 
+First, for the case of an object nested directly inside of an Observable...
 
+Here's an abridged version of an indicator having an observable that contains a email object:
+
+```xml
+<stix:Indicator xsi:type="indicator:IndicatorType"
+  id="example:Indicator-19e5d914-cc0e-478f-a523-b099a34383f7">
+  <indicator:Title>"US-China" Phishing Indicator</indicator:Title>
+  <indicator:Observable
+    id="example:Observable-Pattern-5f1dedd3-ece3-4007-94cd-7d52784c1474">
+    <cybox:Object id="example:Object-3a7aa9db-d082-447c-a422-293b78e24238">
+      <cybox:Properties xsi:type="EmailMessageObj:EmailMessageObjectType">
+        <EmailMessageObj:Header>
+          <EmailMessageObj:From category="e-mail">
+            <AddressObj:Address_Value condition="Contains"
+              >@state.gov</AddressObj:Address_Value>
+          </EmailMessageObj:From>
+        </EmailMessageObj:Header>
+      </cybox:Properties>
+    </cybox:Object>
+  </indicator:Observable>
+</stix:Indicator>
+```
+
+The important thing to note here is that ou have a cybox:Object with an immediate child cybox:Properties that has @xsi:type="EmailMessageObj:EmailMessageObjectType".
+
+That means that our template will look like this:
+
+```xml
+<xsl:template match="">
+</xsl:template>
+```
 
 ## Customizing Major Item Tables (Observables, TTPs, etc)
