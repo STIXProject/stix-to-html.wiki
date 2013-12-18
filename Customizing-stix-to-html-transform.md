@@ -83,4 +83,20 @@ That means that our template will look like this:
 </xsl:template>
 ```
 
+And then you probably want to do something with the contents of that object.  Here's a quick example that will print out the field of the "From" header and the operator.
+
+```xml
+<xsl:template match="cybox:Properties[fn:resolve-QName(fn:data(@xsi:type), .)=fn:QName('http://cybox.mitre.org/objects#EmailMessageObject-2', 'EmailMessageObjectType')]" priority="20000">
+  <div>#####</div>
+  <div>CUSTOM EMAIL TEMPLATE</div>
+  <xsl:variable name="from" select="EmailMessageObj:Header/EmailMessageObj:From/AddressObj:Address_Value" />
+  <xsl:if test="$from">
+    <xsl:variable name="fromText" select="$from/text()" />
+    <xsl:variable name="fromCondition" select="fn:data($from/@condition)" />
+    <div>From <xsl:value-of select="$fromCondition"/> "<xsl:value-of select="$fromText"/>"</div>
+  </xsl:if>
+  <div>#####</div>
+</xsl:template>
+```
+
 ## Customizing Major Item Tables (Observables, TTPs, etc)
