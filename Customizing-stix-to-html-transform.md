@@ -152,3 +152,16 @@ Another node about cyboxProperties tree based view...if you want to customize co
   </xsl:template>
 ```
 ## Customizing Major Item Tables (Observables, TTPs, etc)
+
+The major items on the page are Observables, TTPs, Indicators, etc.  Sometimes you'll need to tweak their appearance.  This is not really an everyday customization, but a little background will help.
+
+Most of the work for this is done in stix_to_html.xsl and stix_common.xsl.
+
+The root template that sets up the whole page is `<xsl:template match="/">`
+
+Inside of there, you'll then find div.topLevelCategoryTables (that's div with the class topLevelCategoryTables).  This is where you'll find the major item tables being printed out.  Each one is printed out by a call to processTopLevelCategory.
+
+Inside processTopLevelCategory, each child item will be looped over to produce a row in the main tables.  This is done via a call to printGenericItemForTopLevelCategoryTable.
+
+
+
