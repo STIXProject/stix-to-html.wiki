@@ -8,7 +8,7 @@ The following parameters can be passed into the stylesheet to customize the html
 
 These stylesheet parameters can be passed in when you're calling stix_to_html.xsl.  How you do varies with your xslt engine.
 
-For saxon, you'd some something like the following (the question mark before the parameter tells saxon the parameter will be interpreted as xpath):
+For saxon, you'd run something like the following (the question mark before the parameter tells saxon the parameter will be interpreted as xpath):
 
 ```shell
 java -jar /opt/saxon/saxon9he.jar -xsl:$STIX_TO_HTML_HOME/stix_to_html.xsl -s:stix_sample.xml -o:stix_sample.html '?enablePreformattedDescriptions=true()'
