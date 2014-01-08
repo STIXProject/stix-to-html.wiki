@@ -4,6 +4,15 @@ The following parameters can be passed into the stylesheet to customize the html
  * includeFileMetadataHeader [default: true]
  * includeStixHeader [default: true]
  * enablePreformattedDescriptions [default: false]
+ * displayConstraints [default: true]
+
+These stylesheet parameters can be passed in when you're calling stix_to_html.xsl.  How you do varies with your xslt engine.
+
+For saxon, you'd some something like the following (the question mark before the parameter tells saxon the parameter will be interpreted as xpath):
+
+```shell
+java -jar /opt/saxon/saxon9he.jar -xsl:$STIX_TO_HTML_HOME/stix_to_html.xsl -s:stix_sample.xml -o:stix_sample.html '?enablePreformattedDescriptions=true()'
+```
 
 
 ## Customizing the Title/Header/Footer/CSS
@@ -176,4 +185,3 @@ Inside processTopLevelCategory, each child item will be looped over to produce a
 If ou wish to modify the contents of the items themselves, you'll want to edit the printReference templates.
 
 ### Major Table Items -- the Expanded Contents
-
