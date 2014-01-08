@@ -1,3 +1,11 @@
+## Quick Customization Via Stylesheet Parameters
+
+The following parameters can be passed into the stylesheet to customize the html:
+ * includeFileMetadataHeader [default: true]
+ * includeStixHeader [default: true]
+ * enablePreformattedDescriptions [default: false]
+
+
 ## Customizing the Title/Header/Footer/CSS
 
 The header, footer, title, and css can easily be customized.
