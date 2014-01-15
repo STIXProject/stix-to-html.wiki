@@ -1,5 +1,9 @@
 ## Running the transform in various tools
 
+### Releases of stix-to-html
+ * [[STIX to HTML Releases]]
+   * [[STIX-to-HTML 1.0 beta 3 release notes|https://github.com/STIXProject/stix-to-html/wiki/STIX-to-HTML-Releases#stix-to-html-10-beta-3]]
+
 ### Using Oxygen
  * [[Running Stix2Html In Oxygen]]
 
