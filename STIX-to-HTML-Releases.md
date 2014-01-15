@@ -1,6 +1,10 @@
 stix-to-html 1.0 beta 3
 ===
 
+Main purpose of beta3
+====
+The main goal of this release is to have broader coverage of the child elements, more consistent display of data, and fix known bugs.
+
 What's changed
 ====
 
