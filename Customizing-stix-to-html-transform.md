@@ -1,5 +1,7 @@
 ## Quick Customization Via Stylesheet Parameters
 
+(note: There is an example of passing in custom parameters in the git repo at stix-to-html/examples/examples-custom-stylesheet-parameters )
+
 The following parameters can be passed into the stylesheet to customize the html:
  * includeFileMetadataHeader [default: true]
  * includeStixHeader [default: true]
@@ -13,7 +15,6 @@ For saxon, you'd run something like the following (the question mark before the 
 ```shell
 java -jar /opt/saxon/saxon9he.jar -xsl:$STIX_TO_HTML_HOME/stix_to_html.xsl -s:stix_sample.xml -o:stix_sample.html '?enablePreformattedDescriptions=true()'
 ```
-
 
 ## Customizing the Title/Header/Footer/CSS
 
