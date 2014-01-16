@@ -1,6 +1,6 @@
 ## Quick Customization Via Stylesheet Parameters
 
-note: There is an example of passing in custom parameters in the git repo at [stix-to-html/examples/examples-custom-stylesheet-parameters](https://github.com/STIXProject/stix-to-html/tree/beta3/examples/examples-custom-stylesheet-parameters) 
+NOTE: There is an example of passing in custom parameters in the git repo at [stix-to-html/examples/examples-custom-stylesheet-parameters](https://github.com/STIXProject/stix-to-html/tree/beta3/examples/examples-custom-stylesheet-parameters) 
 
 The following parameters can be passed into the stylesheet to customize the html:
  * includeFileMetadataHeader [default: true]
