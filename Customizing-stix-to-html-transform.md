@@ -61,6 +61,17 @@ stix:STIX_Header contents) is dislayed.
 (and other similary formatted data elements) will be displayed.  This includes
 such information what type of matching is performed (equals or string match).
 
+## List of Object-specific Templates
+
+ * cybox
+   * URIObject (cybox_objects.xsl)
+   * WindowsRegistryKeyObjectType (cybox_objects.xsl)
+   * HTTP_Request_Response (cybox_objects.xsl)
+   * EmailMessageObjectType (cybox_object.xsl)
+   * [not really object-specific] any cybox:Properties text node with ##comma## delimited range or list (cybox_objects.xsl)
+ * indicator
+   * sighting (stix_objects.xsl)
+   * any description element in any namespace (stix_objects.xsl)
 
 ## Customizing a Basic Object Template
 
