@@ -15,6 +15,7 @@
 
 ## Customizing the STIX to HTML Transform
   * details on [[Customizing STIX to HTML Transform]]
+  * [[Supporting New STIX and Cybox Elements]]
 
 ## STIX to HTML Transformed Explained
   * [[STIX to HTML Transformed Explained]]
