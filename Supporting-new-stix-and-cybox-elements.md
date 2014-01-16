@@ -1,5 +1,3 @@
-# SUPPORTING NEW STIX/CYBOX ELEMENTS
-
 ## STEP 1: Add Support to Print References
 
 ### 1a: Input Document Normalization
