@@ -26,7 +26,35 @@ issue #28: ttp with inline exploit target without id is now given an autogenerat
 
 issue #30: support new/updated stix 1.1 relationships
 
+issue #32: deemphasize less important data and highlight key data
+ * table headings are unbolded and table data elements are bolded
+ * cybox properties style hierarchical data elements now have the name unbolded and the value bolded
+
+issue #33: duplicate labels and data elements have been cleaned up
+
+issue #35: data elements in expandable links now match up with the top level tables (see also issue #17)
+
+issue #36: under incidents, attributed threat actors are now displaying correctly.
+
+issue #37: all html5 descriptions should now display correctly.
+
+issue #38: inline indicators inside an indicator composition are now expandable.
+
+issue #39: many small formatting changes to improve presentation
+
+issue #40: links that show up in "references" are now clickable
+
 issue #41: cleaned up the xslt logging so it gives a better sense of progress in the execution (previously it did not give progress message and spit out debugging information about the type of cybox objects that were processed)
+
+issue #43: added a placeholder when maec content shows up to say that this content is not yet supported.
+
+issue #44: fixed labeling of relationships in cybox:Related_Objects
+
+issue #48: fixed "expandable links" that refer to ids for objects that are not in the current document.
+
+issue #50: restored the display of cybox properties elements that use ##comma## lists displayed as bulleted lists.
+
+issue #51: simplification of object templates (uri, port, and windows registry key object templates were removed).  some other minor tweaks to the templates including the display of the constraints (assorted attribute values) were also needed with these changes.
 
 
 
