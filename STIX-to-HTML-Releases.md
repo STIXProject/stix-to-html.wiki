@@ -60,6 +60,7 @@ issue #50: restored the display of cybox properties elements that use ##comma## 
 
 issue #51: simplification of object templates (uri, port, and windows registry key object templates were removed).  some other minor tweaks to the templates including the display of the constraints (assorted attribute values) were also needed with these changes.
 
+issue #53: some properties of incident were not displaying correctly (either missing data or skipped).  In particular: identity, victim, time, external id, and affected assets
 
 
 stix-to-html 1.0 beta 3
