@@ -5,6 +5,10 @@ Main purpose of beta4
 ====
 The main goal of this release is to have more consistent display of data, make it easier to read, and fix a lot of small bugs that crept up.
 
+Known issues
+====
+issue #54 (bug in beta4; will be fixed in beta5). Some duplicate labels were introduced, particularly on incident (the Victim and Affected Assets rows).
+
 What's changed
 ====
 
