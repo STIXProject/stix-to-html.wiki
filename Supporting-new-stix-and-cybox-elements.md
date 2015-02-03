@@ -11,7 +11,7 @@ You shouldn't have to make any changes here.
 
 ### 1b: Updating normalize.xsl
 
-Normally normalize.xsl doesn't need to be updated for new elements, but if you have an element that uses id references but does nto use @idref, update the following template so that the @whatever_reference attributes are converted to @idref in the normalization.
+Normally normalize.xsl doesn't need to be updated for new elements, but if you have an element that uses id references but does not use @idref, update the following template so that the @whatever_reference attributes are converted to @idref in the normalization.
 
 ```XSLT
 <xsl:template match="@object_reference|@action_id" mode="createReference" priority="20.0">
